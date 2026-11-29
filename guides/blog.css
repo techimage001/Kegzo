@@ -111,3 +111,8 @@
 .kz-blog .quick-answer p{margin:0}
 .kz-blog .quick-answer p+p{margin-top:8px}
 .kz-blog .quick-answer .quick-links{font-size:.95em}
+/* v60: exercise clip and mid-article photo added by BCO v1.7.16 */
+.kz-blog .kz-media-video,.kz-blog .kz-media-photo{margin:22px 0 26px}
+.kz-blog .kz-media-video video,.kz-blog .kz-media-photo img{display:block;width:100%;height:auto;border-radius:14px;background:#1B1530}
+.kz-blog .kz-media-video video{aspect-ratio:16/9;object-fit:cover}
+.kz-blog .kz-media-video figcaption,.kz-blog .kz-media-photo figcaption{font-size:.88em;opacity:.75;margin-top:8px}

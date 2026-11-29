@@ -132,6 +132,31 @@ return [
         . "Keep it plain, friendly and practical, like a good coach talking to a mate. Short paragraphs, no jargon.\n"
         . "Where it fits, point readers to the 28-day plan and the talking coach in the Kegzo app.",
 
+    /* ---------- v60: Rank Math media + references (BCO v1.7.16) ----------
+       topic_videos: the first match adds that exercise clip to the article
+       (after the first section). Clips are the site's own 6-second loops. */
+    'refs_min'            => 6,
+    'mid_image_min_words' => 1500,
+    'utility_pages'       => ['how-we-write'],
+    'topic_videos' => [
+        ['match' => '\\b(reverse|release|relax|tight|let go|breath)', 'src' => '/assets/video/breath.mp4', 'caption' => 'Release breathing: let the pelvic floor soften on the in-breath.', 'link' => '/exercises/reverse-kegel.html'],
+        ['match' => '\\b(bridge|glute)', 'src' => '/assets/video/gbridge.mp4', 'caption' => 'Bridge kegel: lift the hips, then add the squeeze at the top.', 'link' => '/exercises/bridge-kegel.html'],
+        ['match' => "child'?s pose", 'src' => '/assets/video/child.mp4', 'caption' => "Child's pose release: breathe into the base of the pelvis.", 'link' => '/exercises/childs-pose-release.html'],
+        ['match' => '\\bdeep squat', 'src' => '/assets/video/dsquat.mp4', 'caption' => 'Deep squat release: open the hips and breathe slowly.', 'link' => '/exercises/deep-squat-release.html'],
+        ['match' => '\\bhappy baby', 'src' => '/assets/video/hbaby.mp4', 'caption' => 'Happy baby release: knees wide, breathe low.', 'link' => '/exercises/happy-baby-release.html'],
+        ['match' => '\\b(squat|sumo|goblet|cossack)', 'src' => '/assets/video/squat.mp4', 'caption' => 'Squat kegel: squeeze as you rise, relax as you lower.', 'link' => '/exercises/squat-kegel.html'],
+        ['match' => '\\blunge', 'src' => '/assets/video/lunge.mp4', 'caption' => 'Lunge kegel: hold a gentle squeeze through the movement.', 'link' => '/exercises/lunge-kegel.html'],
+        ['match' => '\\b(plank|core)\\b', 'src' => '/assets/video/fours.mp4', 'caption' => 'Plank lift kegel: core and pelvic floor working together.', 'link' => '/exercises/plank-lift-kegel.html'],
+        ['match' => '\\b(deadlift|lifting|lift|lifts|carry|gym|weights?|powerlift)', 'src' => '/assets/video/boxlift.mp4', 'caption' => 'Lift kegel: brace the pelvic floor before you lift.', 'link' => '/exercises/lift-kegel.html'],
+        ['match' => '\\b(cough|sneez|knack|bladder|leak|dribbl|urge\\b|urgency)', 'src' => '/assets/video/cough.mp4', 'caption' => 'The Knack: squeeze just before a cough or sneeze.', 'link' => '/exercises/the-knack.html'],
+        ['match' => '\\b(walk|running|runner|run\\b|hik|jog)', 'src' => '/assets/video/walking.mp4', 'caption' => 'Walking holds: a gentle squeeze for ten steps, then relax.', 'link' => '/exercises/walking-holds.html'],
+        ['match' => '\\b(sit\\b|sitting|seated|cycl|bike|saddle|desk|office|driv|car\\b|commut|chair|workday|at work)', 'src' => '/assets/video/seated.mp4', 'caption' => 'Seated kegels: sit tall and lift in stages.', 'link' => '/exercises/the-elevator.html'],
+        ['match' => '\\b(stand|standing)\\b', 'src' => '/assets/video/standing.mp4', 'caption' => 'Standing kegels: tall posture, slow squeezes.', 'link' => '/exercises/wave-squeezes.html'],
+        ['match' => '\\b(tilt|posture|back)\\b', 'src' => '/assets/video/tilt.mp4', 'caption' => 'Pelvic tilt kegel: small tilt, gentle squeeze.', 'link' => '/exercises/pelvic-tilt-kegel.html'],
+        ['match' => '\\b(sleep|bed|bedtime|night|side-lying|side lying)\\b', 'src' => '/assets/video/side.mp4', 'caption' => 'Side-lying release: an easy position before sleep.', 'link' => '/exercises/side-lying-release.html'],
+        ['match' => '\\b(kegel|pelvic|floor)', 'src' => '/assets/video/lying.mp4', 'caption' => 'The starting position: lying down, knees bent, slow squeezes.', 'link' => '/exercises/find-and-lift.html'],
+    ],
+
     /* ---------- Content updates (v59, from Search Console 28 Nov 2026) ----------
        Added once by Dashboard > SEO tidy-up. Titles are never changed. */
     'content_patches' => [
