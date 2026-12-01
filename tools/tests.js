@@ -28,4 +28,12 @@ const indexable=html.filter(f=>!/noindex/.test(fs.readFileSync(f,'utf8'))).lengt
 for(const u of locs){let p=path.join(ROOT,u);if(u.endsWith('/'))p=fs.existsSync(path.join(p,'index.html'))?path.join(p,'index.html'):path.join(p,'index.php');ok(fs.existsSync(p),'sitemap url exists '+u)}
 for(const f of files.filter(f=>f.endsWith('.php')&&!/SECRETS/.test(f))){const s=fs.readFileSync(f,'utf8');ok(!/@[a-z0-9-]+\.(com|co|net)\b/i.test(s.replace(/kegzo\.com/g,'')),rel(f)+' hard-coded email address')}
 ok(fs.existsSync(path.join(ROOT,'60ccb4a970104b1b83b9eb9cc6826746.txt')),'indexnow key');
+/* v61: video rules: one VideoObject per watch page, none on lists; sitemap carries videos + images */
+{const vc=(f)=>(fs.readFileSync(path.join(ROOT,f),'utf8').match(/"@type":"VideoObject"/g)||[]).length;
+ ok(vc('index.html')===1,'home has only the coach VideoObject');ok(vc('exercises/index.html')===0,'exercise list has no VideoObject');
+ const vids=[...sm.matchAll(/<video:content_loc>https:\/\/kegzo.com([^<]+)<\/video:content_loc>/g)].map(m=>m[1]);
+ ok(vids.length>=20,'video sitemap entries '+vids.length);ok(new Set(vids).size===vids.length,'each video on one page only');
+ for(const v of vids)ok(fs.existsSync(path.join(ROOT,v)),'video file exists '+v);
+ for(const m of sm.matchAll(/<(?:image:loc|video:thumbnail_loc)>https:\/\/kegzo.com([^<]+)</g))ok(fs.existsSync(path.join(ROOT,m[1])),'sitemap image exists '+m[1]);
+ for(const f of html.filter(f=>/exercises\/[^/]+\.html$/.test(f))){const n=(fs.readFileSync(f,'utf8').match(/"@type":"VideoObject"/g)||[]).length;ok(n<=1,rel(f)+' at most one VideoObject')}}
 console.log(`${html.length} html files, ${checks} checks, ${fail} failures`);process.exit(fail?1:0);
