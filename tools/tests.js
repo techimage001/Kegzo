@@ -15,7 +15,7 @@ for(const f of html){const s=fs.readFileSync(f,'utf8'),r=rel(f);
  const t=(s.match(/<title>([^<]+)<\/title>/)||[])[1];ok(t,r+' title');if(t){ok(!titles[t],r+' duplicate title '+t);titles[t]=r}
  const d=(s.match(/<meta name="description" content="([^"]+)"/)||[])[1];ok(d,r+' description');if(d&&r!=='/404.html'){ok(!descs[d],r+' duplicate description');descs[d]=r}
  ok(/<link rel="canonical"/.test(s),r+' canonical');
- ok(/rel="icon" href="\/favicon.ico"/.test(s),r+' favicon');
+ ok(/rel="icon" href="\/favicon.ico(\?v=\d+)?"/.test(s),r+' favicon');
  const vers=new Set([...s.matchAll(/\?v=(\d+)/g)].map(m=>m[1]));ok(vers.size<=1,r+' mixed asset versions '+[...vers]);
  for(const m of s.matchAll(/href="(\/[^"#?]*)/g)){let u=m[1];if(u.startsWith("/api/")||u.includes("${")||SERVER_ONLY.has(u))continue;let p=path.join(ROOT,u);if(u.endsWith('/'))p=fs.existsSync(path.join(p,'index.html'))?path.join(p,'index.html'):path.join(p,'index.php');ok(fs.existsSync(p),`${r} broken link ${u}`)}
  for(const m of s.matchAll(/src="(\/[^"?]+)/g))ok(fs.existsSync(path.join(ROOT,m[1])),`${r} missing asset ${m[1]}`);
