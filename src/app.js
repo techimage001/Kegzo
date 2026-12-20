@@ -139,7 +139,7 @@ function today(){const T=todayInfo(),l=lvl(),lo=xpFor(l),hi=xpFor(l+1),pc=l>=50?
  const mins=Math.round((T.list.reduce((a,id)=>a+secOfL(id)+READY,0)+REST*(T.list.length-1))/60);
  return`<div class="grid tgrid">
  <div class="grid">
-  <div class="today"><p class="tiny" style="font-weight:700">Week ${T.week} · Day ${T.day} of 28 · ${POS[T.pos].n}</p>${(()=>{const sc=sched();return progDays()?`<p class="tiny kzdates">Started ${fD(sc[0].d)} · Finish ${fD(sc[27].d)}</p>`:`<p class="tiny kzdates">Start today · Finish ${fD(sc[27].d)}</p>`})()}<h2>${T.done?"Today's session is done":'Your session for today'}</h2><p>${T.done?'Nice work. Come back tomorrow for the next day, or train again for extra XP.':`${T.list.length} kegel exercises, about ${mins} minutes.`}</p><button class="btn wide" id="goDay">${T.done?'Train again':'Start Day '+T.day}</button></div>
+  ${backNote()}<div class="today"><p class="tiny" style="font-weight:700">Week ${T.week} · Day ${T.day} of 28 · ${POS[T.pos].n}</p>${(()=>{const sc=sched();return progDays()?`<p class="tiny kzdates">Started ${fD(sc[0].d)} · Finish ${fD(sc[27].d)}</p>`:`<p class="tiny kzdates">Start today · Finish ${fD(sc[27].d)}</p>`})()}<h2>${T.done?"Today's session is done":'Your session for today'}</h2><p>${T.done?'Nice work. Come back tomorrow for the next day, or train again for extra XP.':`${T.list.length} kegel exercises, about ${mins} minutes.`}</p><button class="btn wide" id="goDay">${T.done?'Train again':'Start Day '+T.day}</button></div>
   <div class="hero2"><canvas id="heroCv" aria-label="Animated preview of this week's position"></canvas><div class="lab"><span>${POS[T.pos].n}</span><span class="chip" style="background:#2A2450">Week ${T.week}</span></div></div>
   <div class="weeks">${PORDER.map((p,i)=>`<div class="wk ${i===T.week-1?'on':''}">Week ${i+1}<b>${POS[p].n.replace(' down','')}</b></div>`).join('')}</div>
   <div>${T.list.map((id,i)=>`<button class="item" data-try="${id}">${ico(EX[id].ic,EX[id].rel?'c':'')}<span><b>${String(i+1).padStart(2,'0')}  ${EX[id].n}</b><small>${EXMETA[id].sets}</small></span><em class="num">${Math.max(1,Math.round(secOfL(id)/60))} min</em></button>`).join('')}</div>
@@ -149,6 +149,7 @@ function today(){const T=todayInfo(),l=lvl(),lo=xpFor(l),hi=xpFor(l+1),pc=l>=50?
    <div style="margin-top:12px"><div class="row between tiny mut"><span class="num">${S.xp-lo} / ${hi-lo} XP</span><span>${st.shield?'Rest-day shield ready':'Shield used this week'}</span></div><div class="bar" style="margin-top:6px"><i style="width:${pc}%"></i></div></div></div>
   <div class="card quest"><div class="qhead">${ico('hold')}<div style="flex:1"><p class="tiny mut">Weekly boss</p><h3>${target?`Hold for ${target} seconds`:'Take your first max-hold test'}</h3><p class="small mut">${target?(beat?'Beaten. Boss down!':"Beat your best hold in this week's test."):'It sets the target for your weekly boss challenges.'}</p></div></div><button class="btn ${beat||testedW?'ghost':'cool'} wide" id="testB">${testedW?'Retake the test':'Take the test'}</button></div>
   <div class="card quest"><div class="qhead">${ico('endure','c')}<div style="flex:1"><p class="tiny mut">Weekly quest</p><h3>Train on 4 days this week</h3></div><b class="num">${Math.min(daysW,4)}/4</b></div><div class="bar c"><i style="width:${Math.min(100,daysW/4*100)}%"></i></div></div>
+  ${remCard()}
   <div class="sechead" style="margin:6px 0 0"><h2>All exercises</h2><span class="tiny mut">Tap to try one</span></div>
   <div>${Object.keys(EX).map(id=>`<button class="item" data-try="${id}">${ico(EX[id].ic,EX[id].rel?'c':'')}<span><b>${EX[id].n}</b><small>${EX[id].type} · ${EXMETA[id].sets}</small></span><span class="lock">${EX[id].wk?'Week '+EX[id].wk:'Bonus'}</span></button>`).join('')}</div>
  </div></div>`}
@@ -179,11 +180,62 @@ function me(){const s=S.settings,sw=(k,t,d)=>`<div class="switch"><div><b>${t}</
  return`<h1>Me</h1><div class="grid two" style="margin-top:16px">
  <div class="card"><h3>Training</h3><div class="switch"><div><b>Track</b><p class="tiny mut">${S.ob.track==='relax'?'Relax: letting go first':'Strength: lift and release'}</p></div><div class="seg2" id="trk"><button data-t="strength" aria-pressed="${S.ob.track!=='relax'}">Strength</button><button data-t="relax" aria-pressed="${S.ob.track==='relax'}">Relax</button></div></div>
   <a class="btn ghost wide" href="/welcome.html" style="margin-bottom:10px">Meet your coach (Welcome page)</a>${sw('voice','Voice coach','A friendly voice talks you through every step')}${sw('intro','Explain each exercise','Before each exercise, hear how to do it and why it helps')}${sw('snd','Sound cues','A rising beep to squeeze, a falling beep to let go')}${sw('count','Count out loud','The coach counts down every hold and rest, so you never need to look')}<button class="btn ghost" id="testSnd" type="button" style="margin-top:10px">Test sound</button><p class="tiny mut" id="sndNote">On iPhone, turn the volume up and check the silent switch on the side is off.</p>${sw('vib','Vibration cues','Buzzes on each squeeze and drop (Android)')}${sw('discreet','Discreet mode','Silent, no voice, vibration only')}</div>
- <div class="card grid"><h3>Account</h3>${S.gate.email?`<p class="small">${S.gate.state==='verified'?'Signed in as':'Waiting for you to confirm'} <b>${esc(S.gate.email)}</b>.</p>`:`<p class="small mut">Sign up to keep your progress across devices. <b>100% free, no payment or card details.</b></p>`}<button class="btn ${S.gate.email?'ghost':'hot'}" id="meG">${S.gate.email?'Manage':'Sign up or sign in'}</button>
-  <h3 style="margin-top:6px">Your data</h3><p class="small mut">Your training is stored in this browser on this device. Nothing about your sessions is sent anywhere. Only your email is stored on our server if you sign up.</p>
+ <div class="card grid"><h3>Daily reminder</h3><p class="small mut">${remSummary()}</p><button class="btn ghost" id="meR" type="button">Set up reminders</button>
+ <h3 style="margin-top:6px">Account</h3>${S.gate.email?`<p class="small">${S.gate.state==='verified'?'Signed in as':'Waiting for you to confirm'} <b>${esc(S.gate.email)}</b>.</p>`:`<p class="small mut">Sign up to keep your progress across devices. <b>100% free, no payment or card details.</b></p>`}<button class="btn ${S.gate.email?'ghost':'hot'}" id="meG">${S.gate.email?'Manage':'Sign up or sign in'}</button>
+  <h3 style="margin-top:6px">Your data</h3><p class="small mut">Your training is stored in this browser on this device. Nothing about your sessions is sent anywhere. Only your email is stored on our server if you sign up. If you switch on phone reminders, we keep only your reminder time, timezone, programme day and the date you last trained, so we never nudge you on a day you've already trained.</p>
   <div class="row"><button class="btn ghost danger" id="delB">Delete everything</button></div><p class="tiny mut" id="delM"></p></div>
  </div>
  <div class="foot"><a href="/about.html">About</a><a href="/how-we-write.html">How we write</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></div>`}
+
+/* ================= REMINDERS (v64): calendar + phone notifications. No email reminders. ================= */
+S.rem=Object.assign({time:'08:00',push:false,cal:'',pause:'',hide:false},S.rem||{});
+const IOS_=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),STANDALONE_=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const lastDay=()=>{const d=dayDates();return d.length?d[d.length-1]:null};
+const remLeft=()=>{const n=28-progDays();return n>0?n:28};
+const remTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){return'UTC'}};
+const remPaused=()=>!!S.rem.pause&&S.rem.pause>=dk(new Date());
+const pushCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const fT=t=>{const[h,m]=t.split(':').map(Number);return new Date(2000,0,1,h,m).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
+function remStart(){const now=new Date(),[h,m]=S.rem.time.split(':').map(Number),late=now.getHours()*60+now.getMinutes()>=h*60+m;return late||dayDates().includes(dk(now))?addD(now,1):now}
+function calLinks(){const n=remLeft(),d=remStart(),[h,m]=S.rem.time.split(':').map(Number),a=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m),b=new Date(a.getTime()+6e5),p=x=>String(x).padStart(2,'0'),f=x=>dk(x).replace(/-/g,'')+'T'+p(x.getHours())+p(x.getMinutes())+'00',e=encodeURIComponent;
+ return{ics:`/api/calendar.php?t=${e(S.rem.time)}&n=${n}&s=${dk(d)}`,g:`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${e("Kegzo: today's training (about 7 min)")}&details=${e('Open Kegzo and press Start: https://kegzo.com/app.html')}&dates=${f(a)}/${f(b)}&recur=${e('RRULE:FREQ=DAILY;COUNT='+n)}`}}
+const b64u=s=>{const b=atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const pushPost=o=>fetch('/api/push.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(r=>r.json());
+async function pushSub(){if(!pushCan())return null;const r=await navigator.serviceWorker.getRegistration('/');return r?r.pushManager.getSubscription():null}
+const pushData=s=>({a:'save',endpoint:s.endpoint,tz:remTz(),time:S.rem.time,day:progDays(),last:lastDay(),pause:remPaused()?S.rem.pause:null});
+async function pushSync(){if(!S.rem.push)return;try{const s=await pushSub();if(!s){S.rem.push=false;save();return}await pushPost(pushData(s))}catch(e){}}
+async function pushEnable(){
+ if(!pushCan()){toast("This browser can't show notifications. Use the calendar instead.");return false}
+ let p=Notification.permission;if(p==='default'){try{p=await Notification.requestPermission()}catch(e){p='denied'}}
+ if(p!=='granted'){toast('Notifications are blocked. Allow them for Kegzo in your phone settings, or use the calendar.');return false}
+ try{const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;const k=await fetch('/api/push.php?a=key',{cache:'no-store'}).then(r=>r.json());if(!k.ok)throw 0;
+  let s=await reg.pushManager.getSubscription();if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.key)});
+  const j=await pushPost(pushData(s));if(!j.ok)throw 0;S.rem.push=true;save();ping('push_on');return true}
+ catch(e){toast('Could not switch on notifications. Please try again.');return false}}
+async function pushDisable(){try{const s=await pushSub();if(s){await pushPost({a:'del',endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}}catch(e){}S.rem.push=false;save();ping('push_off')}
+function remSummary(){const r=S.rem;if(r.push)return remPaused()?`Phone reminders paused until ${fD(dOf(r.pause))}.`:`Phone reminder every day at ${fT(r.time)}.`;if(r.cal)return `Added to your calendar at ${fT(r.time)}.`;return 'Off. Get one nudge a day at a time you choose.'}
+function remSheet(){const r=S.rem,cl=calLinks(),home=IOS_&&!STANDALONE_,can=pushCan()&&!home,pz=remPaused();
+ sheet(`<h2>Daily reminder</h2><p class="mut">Pick a time and get one nudge a day. Never more, and none on days you've already trained.</p>
+ <label class="small" for="rT">Reminder time</label><input class="field" id="rT" type="time" step="900" value="${r.time}">
+ <h3 style="margin-top:6px">Add to my calendar</h3><p class="tiny mut">Your own calendar reminds you every day for the next ${remLeft()} days. Works on every phone.</p>
+ <div class="row"><a class="btn ${IOS_?'hot':'ghost'}" id="rIcs" href="${cl.ics}">Apple Calendar</a><a class="btn ${IOS_?'ghost':'hot'}" id="rG" href="${cl.g}" target="_blank" rel="noopener">Google Calendar</a></div>
+ ${r.cal?`<p class="tiny mut">Already added. Changed your time? Add it again and delete the old event in your calendar.</p>`:''}
+ <h3 style="margin-top:6px">Phone notifications</h3>
+ ${can?`<div class="switch"><div><b>Remind me on this phone</b><p class="tiny mut">One a day at your time. If you miss 3 days, one friendly nudge, then we stay quiet until you're back.</p></div><button class="tg" role="switch" aria-checked="${!!r.push}" id="rP" aria-label="Phone notifications"></button></div>
+  ${r.push?`<button class="btn ghost wide" id="rPause" type="button">${pz?'Resume reminders':'Pause for a week'}</button>${pz?`<p class="tiny mut">Paused until ${fD(dOf(r.pause))}.</p>`:''}`:''}`
+ :home?`<p class="tiny mut">On iPhone, notifications work once Kegzo is on your Home Screen. Add it, open Kegzo from the new icon, then switch them on here.</p><button class="btn ghost wide" type="button" id="rHome">Show me how</button>`
+ :`<p class="tiny mut">This browser can't show notifications. The calendar option above works everywhere.</p>`}
+ <button class="btn wide" id="rDone" type="button" style="margin-top:6px">Done</button>`,()=>render());
+ const t=$('#rT');t.onchange=()=>{if(/^\d{2}:\d{2}$/.test(t.value)){S.rem.time=t.value;save();pushSync();const c=calLinks();$('#rIcs').href=c.ics;$('#rG').href=c.g;toast('Reminder time set to '+fT(t.value))}};
+ const mark=()=>{S.rem.cal=dk(new Date());save();ping('cal_add')};$('#rIcs').onclick=mark;$('#rG').onclick=mark;
+ const P=$('#rP');if(P)P.onclick=async()=>{P.disabled=true;if(S.rem.push){await pushDisable();toast('Phone reminders off')}else if(await pushEnable())toast('Phone reminders on at '+fT(S.rem.time));remSheet()};
+ const Z=$('#rPause');if(Z)Z.onclick=()=>{S.rem.pause=remPaused()?'':dk(addD(new Date(),7));save();pushSync();toast(S.rem.pause?'Reminders paused for a week':'Reminders back on');remSheet()};
+ const H=$('#rHome');if(H)H.onclick=()=>{closeSheet();window.kzA2HS&&window.kzA2HS()};
+ $('#rDone').onclick=closeSheet}
+function remCard(){if(S.rem.cal||S.rem.push||S.rem.hide||progDays()<1)return'';return`<div class="card quest" id="remC"><div class="qhead">${ico('endure','c')}<div style="flex:1"><p class="tiny mut">Never miss a day</p><h3>Set a daily reminder</h3><p class="small mut">Add it to your calendar or get one phone notification a day.</p></div></div><div class="row"><button class="btn cool" id="remB" type="button">Set a reminder</button><button class="btn ghost" id="remX" type="button">Not now</button></div></div>`}
+function backNote(){const L=lastDay(),td=dk(new Date());if(!L||dayDates().includes(td))return'';const gap=Math.round((dOf(td)-dOf(L))/864e5);if(gap<2)return'';const st=streak(),T=todayInfo();
+ return`<div class="note kzback">${NOTE}<p>${gap===2&&st.n>0?`<b>Your ${st.n}-day streak is safe.</b> Your rest-day shield covered yesterday. Train today to keep it going.`:`<b>Welcome back.</b> Day ${T.day} is waiting, about 7 minutes. Pick up right where you left off.`}</p></div>`}
+setTimeout(pushSync,1500);
 
 /* ================= CHART ================= */
 function chart(){const el=$('#hc');if(!el)return;const s=el.querySelector('svg'),t=S.tests.slice(-8);
@@ -199,14 +251,14 @@ const VIEWS=['today','progress','learn','me'];let cur='today',PENDING=null;
 function go(v){if(!VIEWS.includes(v))v='today';cur=v;VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));$$('.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  if(location.hash.slice(1)!==v)try{history.replaceState(null,'','#'+v)}catch(e){}render();window.scrollTo(0,0)}
 function render(){$('#topLv').textContent='Lv '+lvl();const st=streak().n;$('#topSt').textContent=st+' day'+(st===1?'':'s');acct();
- if(cur==='today'){$('#v-today').innerHTML=today();$('#goDay').onclick=()=>{const T=todayInfo();W.planNext=T.day;startSession(T.list,'day')};$('#testB').onclick=selfTest;{const hp=todayInfo().pos;heroF=Fig(hp==='lying'?'gbridge':hp)}}
+ if(cur==='today'){$('#v-today').innerHTML=today();$('#goDay').onclick=()=>{const T=todayInfo();W.planNext=T.day;startSession(T.list,'day')};$('#testB').onclick=selfTest;{const rb=$('#remB');if(rb)rb.onclick=remSheet;const rx=$('#remX');if(rx)rx.onclick=()=>{S.rem.hide=true;save();render()}}{const hp=todayInfo().pos;heroF=Fig(hp==='lying'?'gbridge':hp)}}
  if(cur==='progress'){$('#v-progress').innerHTML=progress();$('#testB2').onclick=selfTest;chart()}
  if(cur==='learn'){$('#v-learn').innerHTML=learn();}
  if(cur==='me'){$('#v-me').innerHTML=me();bindMe()}}
 function bindMe(){const v=$('#v-me');
  v.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const k=b.dataset.set;S.settings[k]=!S.settings[k];save();render()});{const tb=v.querySelector('#testSnd');if(tb)tb.onclick=()=>{unlockAudio();const was=S.settings.discreet;if(was){toast('Discreet mode is on, so sound is off');return}SFX.done();setTimeout(()=>{cnt(3);setTimeout(()=>cnt(2),900);setTimeout(()=>cnt(1),1800);setTimeout(()=>say(voiceOn()?'Sound is working. You will hear the coach and the countdown.':''),2700)},700);if(!('speechSynthesis' in window))toast('This browser has no voice. You will still hear the beeps.')}}
  v.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.ob.track=b.dataset.t;save();render();toast(b.dataset.t==='relax'?'Relax track on':'Strength track on')});
- $('#meG').onclick=()=>{if(S.gate.email&&S.gate.state==='verified')acctSheet();else gate(false)};
+ $('#meR').onclick=remSheet;$('#meG').onclick=()=>{if(S.gate.email&&S.gate.state==='verified')acctSheet();else gate(false)};
  let armed=false;$('#delB').onclick=()=>{if(!armed){armed=true;$('#delB').textContent='Tap again to delete';$('#delM').textContent='This removes every session, test and setting from this device.';return}
   try{localStorage.removeItem(KEY)}catch(e){}S=fresh();mem=null;OB={step:0,ans:{},checks:[false,false,false],track:'strength',prof:{}};render();ob()}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-try]');if(b){if(!S.ob.done){PENDING=b.dataset.try;OB.step=0;ob();return}startSession([b.dataset.try],'single')}});
@@ -273,12 +325,12 @@ function tick(dt){const tot=CUM[CUM.length-1];
  else if(W.ph==='rest'){const pr=Math.ceil(REST-W.t);W.t+=dt;const nr=Math.ceil(REST-W.t);ring(REST-W.t,REST,'Rest','#6FB7FF');W.L+=(0-W.L)*Math.min(1,dt*3);mvDraw(W.L,0);if(W.t>=REST)loadEx(W.i+1)}}
 function closePl(){$('#pl').classList.remove('on');document.body.classList.remove('inpl');document.body.style.overflow='';vstop();try{W.lock&&W.lock.release()}catch(e){}W.ph='off'}
 function finish(){if(W.plan){S.planDone=S.planDone||[];if(!S.planDone.includes(W.plan))S.planDone.push(W.plan)}const min=Math.max(.5,Math.round((performance.now()-W.started)/6000)/10),today_=dk(new Date()),firstDay=W.kind==='day'&&!dayDates().includes(today_);
- const before=lvl(),xp=W.sq*2+(W.kind==='day'?30:10)+(firstDay?20:0);S.sessions.push({d:today_,kind:W.kind,ids:W.list,min,sq:W.sq,xp});S.xp+=xp;const nb=newBadges();save();closePl();ping('session_done');
+ const before=lvl(),xp=W.sq*2+(W.kind==='day'?30:10)+(firstDay?20:0);S.sessions.push({d:today_,kind:W.kind,ids:W.list,min,sq:W.sq,xp});S.xp+=xp;const nb=newBadges();save();closePl();ping('session_done');pushSync();
  const after=lvl();$('#fMin').textContent=Math.max(1,Math.round(min));$('#fSq').textContent=W.sq;$('#fXp').textContent='+'+xp;
  $('#finT').textContent=W.kind==='day'?`Day ${todayInfo().day} complete`:'Exercise complete';
  const n_=progDays(),dmsg=W.kind==='day'?(n_>=28?`<p class="kzdone">🎉 <b>28-day plan complete, ${fD(new Date(),1)}.</b> Brilliant work.</p>`:`<p class="kzdone">🎉 <b>Day ${n_} complete, ${fD(new Date(),1)}.</b> See you tomorrow, ${fD(addD(new Date(),1),1)}, for Day ${n_+1}.</p>`):'';
- $('#finExtra').innerHTML=dmsg+(after>before?`<div class="note">${NOTE}<p><b>Level ${after}: ${title(after)}.</b> Your holds just got a little longer.</p></div>`:'')+(nb.length?`<div class="note">${NOTE}<p>New badge${nb.length>1?'s':''}: <b>${nb.map(esc).join(', ')}</b></p></div>`:'')+`<p class="mut small">Streak: <b>${streak().n} day${streak().n===1?'':'s'}</b>. Most programmes take around 3 months of steady practice, so consistency beats intensity.</p>`;
- $('#fin').classList.add('on');SFX.done();say('Session complete. Great work.');finF=Fig(W.pos)}
+ $('#finExtra').innerHTML=dmsg+(after>before?`<div class="note">${NOTE}<p><b>Level ${after}: ${title(after)}.</b> Your holds just got a little longer.</p></div>`:'')+(nb.length?`<div class="note">${NOTE}<p>New badge${nb.length>1?'s':''}: <b>${nb.map(esc).join(', ')}</b></p></div>`:'')+(W.kind==='day'&&!S.rem.cal&&!S.rem.push&&n_<28?`<button class="btn cool wide" id="finRem" type="button">Set a daily reminder</button>`:'')+`<p class="mut small">Streak: <b>${streak().n} day${streak().n===1?'':'s'}</b>. Most programmes take around 3 months of steady practice, so consistency beats intensity.</p>`;
+ {const fr=$('#finRem');if(fr)fr.onclick=()=>{$('#fin').classList.remove('on');go('today');remSheet()}}$('#fin').classList.add('on');SFX.done();say('Session complete. Great work.');finF=Fig(W.pos)}
 $('#finB').onclick=()=>{$('#fin').classList.remove('on');go('today');maybeGate()};
 $('#skipB').onclick=()=>{if(W.ph==='ready'){vstop();W.t=Math.max(W.t,(W.rdy||READY)-3.05);$('#skipB').style.display='none'}};
 $('#playB').onclick=()=>{if(W.ph==='await'){beginEx();return}W.paused=!W.paused;$('#playB').textContent=W.paused?'Continue':'Pause';if(W.paused){vstop();$('#phase').textContent='Paused';$('#phase').style.color='var(--ink)'}else{unlockAudio();if(W.ph==='work')enterStep();else if(W.ph==='ready'){const id_=W.list[W.i];$('#phase').textContent='Get ready';if(W.rdy>READY&&$('#skipB').style.display!=='none'){W.t=0;say(INTRO(id_))}else{W.t=Math.max(0,(W.rdy||READY)-3.05);say(EX[id_].n)}}}};
