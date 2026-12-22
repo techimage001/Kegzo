@@ -17,7 +17,7 @@ for(const f of html){const s=fs.readFileSync(f,'utf8'),r=rel(f);
  ok(/<link rel="canonical"/.test(s),r+' canonical');
  ok(/rel="icon" href="\/favicon.ico(\?v=\d+)?"/.test(s),r+' favicon');
  const vers=new Set([...s.matchAll(/\?v=(\d+)/g)].map(m=>m[1]));ok(vers.size<=1,r+' mixed asset versions '+[...vers]);
- for(const m of s.matchAll(/href="(\/[^"#?]*)/g)){let u=m[1];if(u.startsWith("/api/")||u.includes("${")||SERVER_ONLY.has(u))continue;let p=path.join(ROOT,u);if(u.endsWith('/'))p=fs.existsSync(path.join(p,'index.html'))?path.join(p,'index.html'):path.join(p,'index.php');ok(fs.existsSync(p),`${r} broken link ${u}`)}
+ for(const m of s.matchAll(/href="(\/[^"#?]*)/g)){let u=m[1];if(u.startsWith("/api/")||u.includes("${")||SERVER_ONLY.has(u)||/^\/guides\/[a-z0-9-]+\/$/.test(u))continue;/* v66: /guides/<slug>/ are article-writer pages on the server, checked live */let p=path.join(ROOT,u);if(u.endsWith('/'))p=fs.existsSync(path.join(p,'index.html'))?path.join(p,'index.html'):path.join(p,'index.php');ok(fs.existsSync(p),`${r} broken link ${u}`)}
  for(const m of s.matchAll(/src="(\/[^"?]+)/g))ok(fs.existsSync(path.join(ROOT,m[1])),`${r} missing asset ${m[1]}`);
  const faqVis=(s.match(/<details>/g)||[]).length,faqLd=(s.match(/"@type":"Question"/g)||[]).length;ok(faqVis===faqLd,`${r} FAQ schema ${faqLd} vs visible ${faqVis}`);
  if(r!=='/app.html'&&r!=='/404.html'){if(r!=='/welcome.html')ok(/class="lead answer"/.test(s),r+' answer-first block');ok(/General fitness information, not medical advice/.test(s),r+' disclaimer')}
@@ -30,7 +30,7 @@ for(const f of files.filter(f=>f.endsWith('.php')&&!/SECRETS/.test(f))){const s=
 ok(fs.existsSync(path.join(ROOT,'60ccb4a970104b1b83b9eb9cc6826746.txt')),'indexnow key');
 /* v61: video rules: one VideoObject per watch page, none on lists; sitemap carries videos + images */
 {const vc=(f)=>(fs.readFileSync(path.join(ROOT,f),'utf8').match(/"@type":"VideoObject"/g)||[]).length;
- ok(vc('index.html')===1,'home has only the coach VideoObject');ok(vc('exercises/index.html')===0,'exercise list has no VideoObject');
+ ok(vc('index.html')===0,'home has no VideoObject (coach video lives on its watch page)');ok(vc('welcome.html')===1,'welcome page carries the coach VideoObject');ok(vc('exercises/index.html')===0,'exercise list has no VideoObject');
  const vids=[...sm.matchAll(/<video:content_loc>https:\/\/kegzo.com([^<]+)<\/video:content_loc>/g)].map(m=>m[1]);
  ok(vids.length>=20,'video sitemap entries '+vids.length);ok(new Set(vids).size===vids.length,'each video on one page only');
  for(const v of vids)ok(fs.existsSync(path.join(ROOT,v)),'video file exists '+v);
