@@ -10,7 +10,7 @@ const {DEEP}=require(path.join(SRC,'exercise-deep.js'));
 const {NEW,MORE,SOURCES,SEO,FAQ2}=require(path.join(SRC,'exercise-new.js'));const {OLD}=require(path.join(SRC,'exercise-seo-old.js'));
 const {MOVED,RETIRE,BROKEN}=require(path.join(SRC,'redirects.js'));
 const VMETA=JSON.parse(fs.readFileSync(path.join(SRC,'video-meta.json'),'utf8'));
-const SITE='https://kegzo.com',V='66',INDEXNOW='60ccb4a970104b1b83b9eb9cc6826746';
+const SITE='https://kegzo.com',V='67',INDEXNOW='60ccb4a970104b1b83b9eb9cc6826746';
 const POSN={kneel:'Kneeling',hbaby:'Lying down',dsquat:'Deep squat',child:'Kneeling',side:'Side-lying',cough:'Standing',boxlift:'Standing',lunge:'Standing',sts:'Seated',squat:'Standing',gbridge:'Lying down',tilt:'Lying down',breath:'Lying down',seatopen:'Seated',fours:'On all fours',climber:'Plank',bridge:'Lying down',lying:'Lying down',seated:'Seated',standing:'Standing',walking:'Walking'},PORDER=['lying','seated','standing','walking'],VID={kneel:'kneel',hbaby:'hbaby',dsquat:'dsquat',child:'child',side:'side',cough:'cough',boxlift:'boxlift',lunge:'lunge',sts:'sts',squat:'squat',lying:'lying',seated:'seated',standing:'standing',walking:'walking',gbridge:'gbridge',tilt:'tilt',breath:'breath',seatopen:'seatopen',bridge:'bridge',fours:'fours',climber:'climber'};
 const NUMW=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty','Twenty-one','Twenty-two','Twenty-three','Twenty-four','Twenty-five','Twenty-six','Twenty-seven','Twenty-eight','Twenty-nine','Thirty'];
 {const T=['Thirty','Forty','Fifty'],U=['','one','two','three','four','five','six','seven','eight','nine'];for(let n=31;n<=59;n++)NUMW[n]=T[Math.floor(n/10)-3]+(n%10?'-'+U[n%10]:'')}
@@ -56,7 +56,7 @@ function head({title,desc,url,img='/assets/og-coach.png',schema=[],robots='index
 <meta property="og:type" content="website"><meta property="og:site_name" content="Kegzo Kegel Coach"><meta property="og:locale" content="en_GB">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${url}"><meta property="og:image" content="${SITE}${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico?v=${V}" sizes="48x48"><link rel="icon" href="/assets/icons/icon-96.png?v=${V}" sizes="96x96" type="image/png"><link rel="icon" href="/assets/icons/icon-192.png?v=${V}" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=${V}">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/icons/icon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kegzo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="/assets/fonts/outfit-700.woff2?v=${V}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff2?v=${V}" as="font" type="font/woff2" crossorigin>
