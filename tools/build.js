@@ -9,7 +9,7 @@ const {EXTRA}=require(path.join(SRC,'exercise-extra.js'));
 const {DEEP}=require(path.join(SRC,'exercise-deep.js'));
 const {MOVED,RETIRE,BROKEN}=require(path.join(SRC,'redirects.js'));
 const VMETA=JSON.parse(fs.readFileSync(path.join(SRC,'video-meta.json'),'utf8'));
-const SITE='https://kegzo.com',V='64',INDEXNOW='60ccb4a970104b1b83b9eb9cc6826746';
+const SITE='https://kegzo.com',V='65',INDEXNOW='60ccb4a970104b1b83b9eb9cc6826746';
 const POSN={kneel:'Kneeling',hbaby:'Lying down',dsquat:'Deep squat',child:'Kneeling',side:'Side-lying',cough:'Standing',boxlift:'Standing',lunge:'Standing',sts:'Seated',squat:'Standing',gbridge:'Lying down',tilt:'Lying down',breath:'Lying down',seatopen:'Seated',fours:'On all fours',climber:'Plank',bridge:'Lying down',lying:'Lying down',seated:'Seated',standing:'Standing',walking:'Walking'},PORDER=['lying','seated','standing','walking'],VID={kneel:'kneel',hbaby:'hbaby',dsquat:'dsquat',child:'child',side:'side',cough:'cough',boxlift:'boxlift',lunge:'lunge',sts:'sts',squat:'squat',lying:'lying',seated:'seated',standing:'standing',walking:'walking',gbridge:'gbridge',tilt:'tilt',breath:'breath',seatopen:'seatopen',bridge:'bridge',fours:'fours',climber:'climber'};
 const NUMW=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty','Twenty-one','Twenty-two','Twenty-three','Twenty-four','Twenty-five','Twenty-six','Twenty-seven','Twenty-eight','Twenty-nine','Thirty'];
 const CORE_N=()=>Object.keys(EX).filter(id=>EX[id].wk).length,BONUS_N=()=>Object.keys(EX).filter(id=>!EX[id].wk).length,REL_BONUS_N=()=>Object.keys(EX).filter(id=>!EX[id].wk&&EX[id].rel).length;
@@ -36,7 +36,9 @@ const FONTS=`@font-face{font-family:Inter;font-style:normal;font-weight:400;font
 @font-face{font-family:Outfit;font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/outfit-600.woff2?v=${V}) format('woff2')}
 @font-face{font-family:Outfit;font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/outfit-700.woff2?v=${V}) format('woff2')}
 @font-face{font-family:Outfit;font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/outfit-800.woff2?v=${V}) format('woff2')}`;
-const ORG={'@type':'Organization','@id':SITE+'/#org',name:'Kegzo',url:SITE+'/',logo:SITE+'/assets/icons/icon-512.png'};
+/* v65: official profiles, so Google links kegzo.com to its channels (group left out: private, not a brand profile) */
+const SOCIAL={yt:'https://www.youtube.com/@Kegzokegel',ytId:'https://www.youtube.com/channel/UCzYD1HUUBz3BfvWbdvJfLjQ',ig:'https://www.instagram.com/kegzo_kegel_pelvicfloor/',fb:'https://www.facebook.com/KegzoKegel',grp:'https://www.facebook.com/groups/kegelexercisesformen'};
+const ORG={'@type':'Organization','@id':SITE+'/#org',name:'Kegzo',url:SITE+'/',logo:SITE+'/assets/icons/icon-512.png',sameAs:[SOCIAL.yt,SOCIAL.ytId,SOCIAL.ig,SOCIAL.fb]};
 function head({title,desc,url,img='/assets/og-coach.png',schema=[],robots='index,follow,max-image-preview:large'}){
  const g={'@context':'https://schema.org','@graph':[ORG,{'@type':'WebSite','@id':SITE+'/#site',name:'Kegzo Kegel Coach',alternateName:['Kegzo','kegzo.com'],url:SITE+'/',publisher:{'@id':SITE+'/#org'},inLanguage:'en'},...schema]};
  return`<meta charset="utf-8">
@@ -65,6 +67,11 @@ const BNAV=`<nav class="bnav" aria-label="Quick navigation"><a href="/welcome.ht
 const NAV=`<header class="top"><div class="wrap topin"><a class="brand" href="/">${MARK}Kegzo</a><button class="kzsh kzad" type="button" data-a2hs aria-label="Add Kegzo to your home screen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v6M9 11h6"/></svg><span>Add app</span></button><button class="kzsh" id="kzShare" type="button" aria-label="Share Kegzo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button><button class="menu" id="menuB" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
 <nav id="nav" aria-label="Main"><a href="/welcome.html">Welcome</a><a href="/">Home</a><a href="/exercises/">Exercises</a><a href="/guides/">Guides</a><a href="/about.html">About</a><a href="#" data-a2hs>Add to home screen</a><a class="btn hot sm" href="/app.html">Start training</a></nav></div></header>`;
 const FOOT=`<footer class="foot"><div class="wrap">
+<div class="fsoc"><p class="fsoch">Follow Kegzo</p><div class="fsocr">
+<a class="fsi" href="${SOCIAL.yt}" target="_blank" rel="me noopener" aria-label="Kegzo on YouTube"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg><span>YouTube</span></a>
+<a class="fsi" href="${SOCIAL.ig}" target="_blank" rel="me noopener" aria-label="Kegzo on Instagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a>
+<a class="fsi" href="${SOCIAL.fb}" target="_blank" rel="me noopener" aria-label="Kegzo on Facebook"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21z"/></svg><span>Facebook</span></a>
+</div><a class="fclub" href="${SOCIAL.grp}" target="_blank" rel="noopener">Join the Kegzo training club on Facebook <span aria-hidden="true">›</span></a></div>
 <div class="fcols">
 <div><p class="fh"><a href="/app.html">Programme</a></p><a href="/app.html">Start training</a><a href="/#programme">The 28-day plan</a><a href="/#how">How it works</a></div>
 <div><p class="fh"><a href="/exercises/">Exercises</a></p>${Object.keys(EX).slice(0,6).map(id=>`<a href="/exercises/${EXMETA[id].slug}.html">${EX[id].n}</a>`).join('')}<a href="/exercises/">All exercises</a></div>
@@ -285,6 +292,15 @@ h1{font-size:clamp(32px,7vw,52px);margin:.3em 0 .35em}h2{font-size:clamp(23px,4.
 .foot{margin-top:56px;border-top:1px solid var(--line);padding:32px 0 calc(28px + env(safe-area-inset-bottom));font-size:15px}
 .fcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.fcols a{display:block;color:var(--mut);text-decoration:none;padding:5px 0}.fcols .fh{margin:0 0 4px;font-weight:700}.fcols .fh a{color:var(--ink);padding:0}
 .fdisc{color:var(--mut);font-size:13px;margin-top:20px}
+.fsoc{text-align:center;padding:0 0 26px;margin:0 0 26px;border-bottom:1px solid var(--line)}
+.fsoch{margin:0 0 12px;font:700 17px Outfit,Inter,system-ui,sans-serif;color:var(--ink)}
+.fsocr{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.fsi{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:52px;min-height:52px;padding:0 16px;border-radius:999px;background:var(--surf2);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.fsi:active,.fsi:hover{border-color:var(--cool);color:var(--cool)}
+.fsi svg{flex:0 0 24px}
+@media (max-width:420px){.fsi span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.fsi{width:56px;height:56px;padding:0}}
+.fclub{display:inline-block;margin-top:14px;padding:10px 4px;color:var(--cool);font-weight:600;text-decoration:none}
+@media (min-width:900px){.fsoc{display:flex;align-items:center;gap:18px;text-align:left;flex-wrap:wrap}.fsoch{margin:0}.fclub{margin:0 0 0 auto}}
 @media (min-width:760px){.hero{grid-template-columns:1.05fr 1fr;gap:34px;padding:24px 0}.cards3{grid-template-columns:repeat(3,minmax(0,1fr))}.weeks4{grid-template-columns:repeat(4,minmax(0,1fr))}.exgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 @media print{.top,.foot,.ctar{display:none}}

@@ -1,5 +1,5 @@
-/* Kegzo service worker v64: network-first for pages, cache-first for assets */
-const C='kegzo-v64',CORE=['/app.html','/assets/img/pos-lying.webp','/assets/img/pos-seated.webp','/assets/img/pos-standing.webp','/assets/img/pos-walking.webp','/assets/fonts/inter-400.woff2?v=64','/assets/fonts/outfit-700.woff2?v=64'];
+/* Kegzo service worker v65: network-first for pages, cache-first for assets */
+const C='kegzo-v65',CORE=['/app.html','/assets/img/pos-lying.webp','/assets/img/pos-seated.webp','/assets/img/pos-standing.webp','/assets/img/pos-walking.webp','/assets/fonts/inter-400.woff2?v=65','/assets/fonts/outfit-700.woff2?v=65'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 /* v64 phone reminders: the push carries no data; ask the server for today's wording, then always show a notification */
